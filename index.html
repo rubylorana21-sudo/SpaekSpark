@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakSpark | Creative Language Learning Sandbox</title>
+    <!-- Tailwind CSS for modern, sleek dashboard styling -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen font-sans">
+
+    <main class="container mx-auto px-4 py-8 max-w-6xl">
+        <!-- SpeakSpark Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-5xl font-black tracking-tight bg-gradient-to-r from-amber-400 via-orange-400 to-teal-400 bg-clip-text text-transparent mb-3 drop-shadow-sm">
+                ✨ SPEAKSPARK
+            </h1>
+            <p class="text-slate-400 text-lg max-w-xl mx-auto">
+                Ignite your fluency. Play with sentence structures, isolate vocabulary sounds, and discover how global languages connect.
+            </p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Control Panel -->
+            <div class="bg-slate-800/50 border border-slate-700/50 p-6 rounded-2xl shadow-xl backdrop-blur-sm space-y-6">
+                <h2 class="text-xl font-bold text-amber-400 flex items-center gap-2">
+                    <span>🎛️</span> Learning Controls
+                </h2>
+                
+                <!-- Expanded Language Selector -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Select Language to Explore</label>
+                    <select id="family-select" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-slate-200 focus:outline-none focus:border-orange-500 transition cursor-pointer">
+                        <option value="germanic">Germanic (English, German)</option>
+                        <option value="romance">Romance (Spanish, French, Italian)</option>
+                        <option value="eastasian">East Asian (Japanese, Korean)</option>
+                        <option value="semitic">Semitic (Arabic, Hebrew)</option>
+                        <option value="slavic">Slavic (Russian, Polish)</option>
+                        <option value="scandinavian">Scandinavian (Swedish, Norwegian)</option>
+                        <option value="polynesian">Polynesian (Hawaiian, Maori)</option>
+                        <option value="celtic">Celtic (Irish Gaelic, Welsh)</option>
+                        <option value="finno_ugric">Finno-Ugric (Finnish, Estonian)</option>
+                    </select>
+                </div>
+
+                <!-- Word Order Visualizer -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Sentence Blueprint (Syntax)</label>
+                    <div id="word-order-badge" class="inline-block bg-orange-500/20 border border-orange-500/40 text-orange-300 font-mono text-sm px-3 py-1 rounded-md mb-2">
+                        Subject + Verb + Object (SVO)
+                    </div>
+                    <p id="syntax-desc" class="text-xs text-slate-400 leading-relaxed">Loading rules...</p>
+                </div>
+
+                <!-- EXPANDED: Grammar Customization Modifiers -->
+                <div class="space-y-4 pt-2 border-t border-slate-700/40">
+                    <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider text-amber-400">Grammar Customization</label>
+                    
+                    <!-- 1. Honorific Mode Toggle -->
+                    <div class="flex items-center justify-between p-3 bg-slate-900/50 rounded-xl border border-slate-700/30">
+                        <span class="text-xs font-medium">Apply Honorifics (Polite Form)</span>
+                        <input type="checkbox" id="honorific-toggle" class="w-4 h-4 accent-amber-400 cursor-pointer">
+                    </div>
+
+                    <!-- 2. Tense Matrix Selector -->
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-bold">Temporal Tense / Time</label>
+                        <select id="tense-select" class="w-full bg-slate-900 border border-slate-700/50 rounded-lg p-2 text-xs text-slate-200 focus:outline-none focus:border-orange-500 cursor-pointer">
+                            <option value="present">Present Tense (Right Now)</option>
+                            <option value="past">Past Tense (Yesterday)</option>
+                            <option value="future">Future Tense (Tomorrow)</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. Sentence Mood/Voice Style Selector -->
+                    <div>
+                        <label class="block text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-bold">Grammatical Mood / Intonation</label>
+                        <select id="mood-select" class="w-full bg-slate-900 border border-slate-700/50 rounded-lg p-2 text-xs text-slate-200 focus:outline-none focus:border-orange-500 cursor-pointer">
+                            <option value="declarative">Declarative (Standard Statement)</option>
+                            <option value="exclamatory">Exclamatory (Intense / Excited)</option>
+                            <option value="interrogative">Interrogative (Asking a Question)</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. Dynamic Speech Rate Slider -->
+                    <div>
+                        <div class="flex justify-between text-[10px] text-slate-400 uppercase tracking-wider mb-1 font-bold">
+                            <span>Vocal Speed Control</span>
+                            <span id="speed-val" class="text-teal-400 font-mono">1.0x</span>
+                        </div>
+                        <input type="range" id="speed-slider" min="0.5" max="1.5" step="0.1" value="1.0" class="w-full h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-teal-400">
+                    </div>
+                </div>
+
+                <!-- Live Translation Tip Box -->
+                <div class="p-4 bg-teal-500/10 border border-teal-500/20 rounded-xl text-xs text-teal-300 leading-relaxed">
+                    💡 <strong>Pro Tip:</strong> Click any vocabulary block in the arena to speak it out loud instantly and read its direct, word-for-word English translation!
+                </div>
+            </div>
+
+            <!-- Dynamic Sandbox Workspace -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Mutation Arena -->
+                <div class="bg-gradient-to-br from-slate-800 to-slate-900 border border-orange-500/10 p-8 rounded-2xl shadow-xl min-h-[240px] flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-3 text-xs font-mono text-slate-600 uppercase tracking-widest">Interactive Mutation Arena</div>
+                    
+                    <!-- Dynamic Core Concept Sentence Builders -->
+                    <div class="mb-6">
+                        <span class="text-xs font-bold tracking-widest text-orange-400 uppercase block mb-3">Compose Your Target Concept Sentence:</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-slate-900/60 p-4 rounded-xl border border-slate-700/40">
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">1. Who (Subject)</label>
+                                <select id="concept-subject" class="w-full bg-slate-800 text-xs rounded-lg p-2 text-amber-300 border border-slate-700 focus:outline-none focus:border-amber-400">
+                                    <option value="cat">The clever cat</option>
+                                    <option value="warrior">The strong warrior</option>
+                                    <option value="teacher">The wise teacher</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">2. Action (Verb)</label>
+                                <select id="concept-verb" class="w-full bg-slate-800 text-xs rounded-lg p-2 text-amber-300 border border-slate-700 focus:outline-none focus:border-amber-400">
+                                    <option value="catches">catches</option>
+                                    <option value="protects">protects</option>
+                                    <option value="reads">reads</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] uppercase tracking-wider text-slate-500 font-bold mb-1">3. What (Object)</label>
+                                <select id="concept-object" class="w-full bg-slate-800 text-xs rounded-lg p-2 text-amber-300 border border-slate-700 focus:outline-none focus:border-amber-400">
+                                    <option value="fish">a fast fish</option>
+                                    <option value="village">the old village</option>
+                                    <option value="book">a heavy book</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Clickable Interactive Output Blocks -->
+                    <div id="sandbox-output" class="flex flex-wrap gap-3 my-6 items-center">
+                        <!-- Dynamic tokens injected here by JS -->
+                    </div>
+
+                    <!-- Audio Simulation Options -->
+                    <div class="flex flex-col sm:flex-row gap-4 items-center justify-between pt-4 border-t border-slate-700/50">
+                        <button id="tts-btn" class="w-full sm:w-auto flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 via-orange-500 to-teal-500 text-white font-bold px-6 py-3 rounded-xl shadow-lg transition text-sm cursor-pointer">
+                            🔊 Speak Dynamic Sentence
+                        </button>
+                        <span id="script-direction" class="text-xs font-mono text-slate-500">Direction: Left-to-Right (LTR)</span>
+                    </div>
+                </div>
+
+                <!-- Deep Dive Explanatory Matrix -->
+                <div class="bg-slate-800/30 border border-slate-700/50 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold text-teal-400 mb-4 flex items-center gap-2">
+                        <span>🔬</span> Comparative Learning Matrix
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-sm text-slate-300">
+                            <thead>
+                                <tr class="border-b border-slate-700 text-slate-400 text-xs font-mono uppercase">
+                                    <th class="py-3 px-4">Sentence Element</th>
+                                    <th class="py-3 px-4">Phonetics / Translation</th>
+                                    <th class="py-3 px-4">How it Works in This Family</th>
+                                </tr>
+                            </thead>
+                            <tbody id="matrix-body" class="divide-y divide-slate-800">
+                                <!-- Dynamic rows go here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
